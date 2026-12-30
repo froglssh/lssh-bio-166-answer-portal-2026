@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="paper">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>麗山高中生物專題 166 題探索與參考查詢網（2026）</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --muted: #475569;
+    --primary: #0f4c5c;
+    --primary-2: #2b7a78;
+    --accent: #b45309;
+    --border: #d6d3c9;
+    --chip-bg: #e6f2f3;
+    --mark-bg: #fef08a;
+    --mark-text: #1e293b;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --shadow: 0 2px 10px rgba(15, 76, 92, 0.08);
+    --font-scale: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0f172a;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --primary: #38bdf8;
+    --primary-2: #2dd4bf;
+    --accent: #fbbf24;
+    --border: #334155;
+    --chip-bg: #163042;
+    --mark-bg: #854d0e;
+    --mark-text: #fef9c3;
+    --warn-bg: #2a2112;
+    --warn-border: #d97706;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
+  }
+  * { box-sizing: border-box; }
+  html {
+    font-size: calc(17.5px * var(--font-scale));
+    -webkit-text-size-adjust: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    margin: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: "PingFang TC", "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .topbar-inner {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 9px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .brand-mini {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.98rem;
+    margin-right: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all .15s ease;
+    white-space: nowrap;
+  }
+  .tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tool-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  [data-theme="dark"] .tool-btn.primary { color: #0f172a; }
+  .container {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 18px 18px 48px;
+    min-width: 0;
+  }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    min-width: 0;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 4px 0 8px;
+    font-size: 1.55rem;
+    line-height: 1.3;
+    color: var(--primary);
+  }
+  .hero p {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 960px;
+  }
+  .search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .search-wrap { position: relative; flex: 1 1 340px; min-width: 0; }
+  .search-wrap input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 42px 10px 40px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12); }
+  .search-icon {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 1.15rem; pointer-events: none;
+  }
+  .clear-btn {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    border: none; background: transparent; color: var(--muted); cursor: pointer;
+    font-size: 1.15rem; padding: 4px 8px; display: none;
+  }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .pill {
+    min-height: 42px; padding: 7px 14px; font-size: 0.88rem; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    cursor: pointer; font-family: inherit;
+  }
+  .pill.active { background: var(--primary-2); color: #fff; border-color: var(--primary-2); font-weight: 600; }
+  [data-theme="dark"] .pill.active { color: #0f172a; }
+  .tabs-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .tab-btn {
+    min-height: 40px; padding: 7px 13px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-size: 0.88rem; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .tab-btn:hover { border-color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+  [data-theme="dark"] .tab-btn.active { color: #0f172a; }
+  .tab-cnt { font-size: 0.76rem; padding: 1px 7px; border-radius: 999px; background: rgba(128,128,128,0.16); }
+  .tab-btn.active .tab-cnt { background: rgba(255,255,255,0.24); }
+  .notice {
+    background: var(--warn-bg); border: 1.5px solid var(--warn-border);
+    border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 14px; display: none;
+  }
+  .result-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;
+  }
+  .cards { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: var(--shadow); overflow: hidden; min-width: 0;
+  }
+  .card-head { padding: 15px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+  .card-head:hover { background: var(--surface-2); }
+  .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .card-title-wrap { flex: 1 1 360px; min-width: 0; }
+  .card-title { font-size: 1.1rem; font-weight: 700; line-height: 1.4; color: var(--primary); margin: 0; overflow-wrap: anywhere; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+  .badge { font-size: 0.78rem; padding: 2px 9px; border-radius: 5px; background: var(--chip-bg); color: var(--primary); font-weight: 600; }
+  .badge.award { background: #fef3c7; color: #92400e; }
+  [data-theme="dark"] .badge.award { background: #451a03; color: #fde68a; }
+  .badge.muted { background: transparent; border: 1px solid var(--border); color: var(--muted); font-weight: 400; }
+  .card-meta { font-size: 0.87rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .link-btn {
+    min-height: 36px; display: inline-flex; align-items: center; font-size: 0.8rem;
+    padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--primary); text-decoration: none;
+    cursor: pointer; font-family: inherit; font-weight: 500;
+  }
+  .link-btn:hover { background: var(--chip-bg); border-color: var(--primary); }
+  .card-body { display: none; border-top: 1px solid var(--border); padding: 16px 18px; background: var(--surface-2); }
+  .card.open .card-body { display: block; }
+  .field-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  .field-table tbody { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .field-table tr {
+    display: flex; flex-direction: column; border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden; background: var(--surface);
+  }
+  .field-table th, .field-table td { border: none; padding: 9px 13px; text-align: left; display: block; width: 100%; }
+  .field-table th {
+    background: var(--chip-bg); color: var(--primary); font-weight: 700;
+    font-size: 0.88rem; padding: 6px 13px; border-bottom: 1px solid var(--border);
+  }
+  .field-table td { line-height: 1.65; word-break: break-word; }
+  .copy-row {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    gap: 8px; margin-top: 12px; font-size: 0.84rem; color: var(--muted);
+  }
+  mark { background: var(--mark-bg); color: var(--mark-text); padding: 0 3px; border-radius: 3px; }
+  .empty-state {
+    text-align: center; padding: 44px 16px; background: var(--surface);
+    border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); font-size: 0.98rem;
+  }
+  @media (min-width: 1024px) {
+    html { font-size: calc(18px * var(--font-scale)); }
+    .field-table tbody { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero { padding: 22px 26px; }
+    .card-head { padding: 16px 22px; }
+    .card-body { padding: 18px 22px; }
+  }
+  @media (min-width: 1360px) {
+    .container { padding: 20px 26px 52px; }
+    .card-top { flex-wrap: nowrap; }
+    .card-actions { flex-shrink: 0; }
+  }
+  @media (max-width: 680px) {
+    html { font-size: calc(17px * var(--font-scale)); }
+    .topbar-inner { gap: 6px; padding: 8px 10px; }
+    .topbar-group { max-width: 100%; flex-wrap: wrap; gap: 5px; }
+    .brand-mini { width: 100%; font-size: 0.94rem; }
+    .topbar .tool-btn { white-space: normal; padding: 5px 8px; font-size: 0.78rem; min-height: 40px; }
+    .container { padding: 12px 10px 40px; }
+    .hero { padding: 14px; overflow: hidden; }
+    .hero h1 { font-size: 1.28rem; }
+    .hero p { font-size: 0.9rem; }
+    .search-wrap { flex: 1 1 100%; }
+    .search-wrap input { font-size: 0.94rem; padding: 10px 36px; }
+    .tabs-wrap {
+      flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px; margin-bottom: 10px; max-width: calc(100vw - 20px);
+    }
+    .tab-btn { min-height: 44px; flex: 0 0 auto; }
+    .pill { min-height: 42px; font-size: 0.84rem; }
+    .card-head { padding: 13px; }
+    .card-top { flex-direction: column; gap: 8px; }
+    .card-title-wrap { flex: 1 1 auto; width: 100%; }
+    .card-title { font-size: 1.04rem; }
+    .card-actions { width: 100%; flex-wrap: wrap; gap: 5px; }
+    .link-btn { min-height: 40px; padding: 5px 8px; font-size: 0.78rem; }
+    .card-body { padding: 12px 11px; }
+    .result-bar { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="快速連結與閱讀工具">
+  <div class="topbar-inner">
+    <div class="topbar-group">
+      <a class="brand-mini" href="#top" onclick="resetAll(event)">麗山生物｜166題查詢網</a>
+      <a class="tool-btn primary" href="https://froglssh.github.io/lssh-bio-research-archive-2026/#overview" target="_blank" rel="noopener noreferrer">🏛 典藏館網站</a>
+      <a class="tool-btn" href="https://froglssh.github.io/lssh-bio-research-topics-full-2026/" target="_blank" rel="noopener noreferrer">🔊 有聲簡報（500頁）</a>
+      <a class="tool-btn" href="https://drive.google.com/drive/u/0/folders/0B5e4KVIrWG40Zno1c2dOWTRIU28?resourcekey=0-jwxapucMIodWijm-TMe0QQ" target="_blank" rel="noopener noreferrer">📁 原始報告書（雲端）</a>
+    </div>
+    <div class="topbar-group">
+      <button class="tool-btn" type="button" onclick="adjFont(-0.1)">A-</button>
+      <button class="tool-btn" type="button" id="font-readout" onclick="resetFont()">100%</button>
+      <button class="tool-btn" type="button" onclick="adjFont(0.1)">A+</button>
+      <button class="tool-btn" type="button" id="theme-btn" onclick="toggleTheme()">☾ 暗室投影</button>
+      <button class="tool-btn" type="button" onclick="toggleFull()">⛶ 全螢幕</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container" id="top">
+  <header class="hero">
+    <div class="eyebrow">LSSH Biology Research Archive · 2026 Complete Search Portal</div>
+    <h1>歷屆生物專題 166 題八欄探索與參考查詢網</h1>
+    <p>收錄十大領域共 166 件作品（自動同步典藏館官方資料）。請先切換類別分頁或輸入關鍵字搜尋（題目、物種、作者、指導教授、獎項、方法、PDF 頁碼），點擊卡片即可展開學習單八欄參考要點並直連原始資源。<strong>提醒：寫學習單請用自己的話整理，勿整段照抄。</strong></p>
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="q" type="search" placeholder="輸入關鍵字（如：蝌蚪、P.90、PCR、癌症、2026、科展一等獎…）" autocomplete="off" />
+        <button class="clear-btn" id="clear-q" type="button" title="清除搜尋" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" data-award="all" onclick="setAwardFilter('all', this)">全部作品</button>
+        <button class="pill" data-award="yes" onclick="setAwardFilter('yes', this)">🏆 僅得獎</button>
+        <button class="pill" data-award="no" onclick="setAwardFilter('no', this)">📝 未記載獎項</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="tabs-wrap" id="tabs" role="tablist" aria-label="十大研究領域分頁"></section>
+  <div class="notice" id="low-notice"></div>
+
+  <div class="result-bar">
+    <div id="result-count">正在載入典藏館資料…</div>
+    <div class="topbar-group">
+      <button class="tool-btn" type="button" onclick="expandAll(true)">展開目前全部</button>
+      <button class="tool-btn" type="button" onclick="expandAll(false)">收合全部</button>
+    </div>
+  </div>
+
+  <section class="cards" id="cards"></section>
+</main>
+
+<script src="https://froglssh.github.io/lssh-bio-research-archive-2026/data/catalog.js"></script>
+<script>
+const ARCHIVE_BASE = 'https://froglssh.github.io/lssh-bio-research-archive-2026/';
+const AUDIO_DECK_URL = 'https://froglssh.github.io/lssh-bio-research-topics-full-2026/';
+const DRIVE_URL = 'https://drive.google.com/drive/u/0/folders/0B5e4KVIrWG40Zno1c2dOWTRIU28?resourcekey=0-jwxapucMIodWijm-TMe0QQ';
+
+const FIELD_LABELS = [
+  '1. 題目名稱', '2. 研究生物種類或主題', '3. 研究地點', '4. 實驗要解決的問題或目的',
+  '5. 研究的方法或技術', '6. 重要研究結果', '7. 研究創意或應用', '8. 看法與延伸（參考）'
+];
+
+const KNOWN_PLACES = [
+  '金面山','大湖公園','碧湖公園','基隆河','竹圍紅樹林','淡海','北勢溪','烏來',
+  '陽明山','北海岸','關渡','內湖','台北','臺北','收容所','校內','校園','後山',
+  '金瑞治水園區','台灣','臺灣','日本','菲律賓','紅海','巴布亞紐幾內亞','彰化'
+];
+
+function fmtPages(pages) {
+  if (!pages || !pages.length) return '未提供';
+  if (pages.length === 1) return `第 ${pages[0]} 頁`;
+  return `第 ${Math.min(...pages)}–${Math.max(...pages)} 頁`;
+}
+
+function fmtAwards(p) {
+  const arr = (p.awards && p.awards.length) ? p.awards : (p.competitions || []);
+  const clean = arr.map(x => String(x || '').trim()).filter(Boolean);
+  return clean.length ? clean.join('；') : '未記載';
+}
+
+function inferLocation(p, g) {
+  const text = `${g.background || ''} ${g.method || ''}`;
+  const hits = KNOWN_PLACES.filter(k => text.includes(k)).slice(0, 4);
+  const parts = [hits.length ? `背景／採集線索：${hits.join('、')}` : '觀察／採集地：未明確標示（待查原報告）'];
+  const prof = (p.professors || '').trim();
+  const tchr = (p.teachers || '').trim();
+  if (prof) parts.push(`指導／合作機構：${prof}（⚠ 實際實驗室仍須查原報告）`);
+  else if (tchr) parts.push(`校內指導：${tchr}（操作場所與來源以原報告為準）`);
+  return parts.join('｜');
+}
+
+function inferSubject(p, g) {
+  const bg = (g.background || '').trim();
+  let first = bg ? bg.split(/[。；\n]/)[0].trim() : '';
+  if (first.length > 90) first = first.slice(0, 90) + '…';
+  return `${p.title || ''}` + (first ? `（背景：${first}）` : '');
+}
+
+function inferOpinion(p, g) {
+  const parts = [];
+  if (g.takeaway) parts.push(`思考切入：${g.takeaway}`);
+  if (p.awardAnalysis && typeof p.awardAnalysis === 'object') {
+    const r = p.awardAnalysis.whyItWon || p.awardAnalysis.strength || p.awardAnalysis.summary || '';
+    if (r) parts.push(`評審亮點：${r.slice(0, 120)}`);
+  } else if (typeof p.awardAnalysis === 'string' && p.awardAnalysis.trim()) {
+    parts.push(`評審亮點：${p.awardAnalysis.trim().slice(0, 120)}`);
+  }
+  parts.push('作答須附「個人理由」＋「1 個疑問／限制／延伸問題」。');
+  return parts.join(' ');
+}
+
+function buildData(raw) {
+  const topics = [];
+  const projects = [];
+  (raw.topics || []).forEach((t, idx) => {
+    const tTitle = t.title || t.name || `領域 ${idx + 1}`;
+    const shortName = tTitle.replace(/^\d+\.\s*/, '').split('（')[0].trim();
+    const list = t.projects || [];
+    topics.push({ idx: idx + 1, id: t.id || `topic-${idx+1}`, title: tTitle, short: shortName, count: list.length, low: list.length < 5 });
+    list.forEach((p, pi) => {
+      const g = p.guide || {};
+      const pid = p.id || `t${idx+1}-${String(pi+1).padStart(2,'0')}`;
+      const pages = p.pages || [];
+      const pgStr = fmtPages(pages);
+      const mtags = p.methodTags || [];
+      const f1 = (p.title || '').trim();
+      const f2 = inferSubject(p, g);
+      const f3 = inferLocation(p, g);
+      const f4 = (g.background || '簡報未完整說明，待查原報告書。').trim();
+      const f5 = ((g.method || '簡報未完整說明，待查原報告書。').trim()) + (mtags.length ? `（方法標籤：${mtags.join('、')}）` : '');
+      const f6 = ((g.findings || '簡報未提供量化結果，須回查 PDF 圖表或原報告書。').trim()) + `（來源：${pgStr}；細部數據與單位請回查原簡報／報告書）`;
+      const f7 = g.takeaway ? `原研究亮點：${g.takeaway}` : '待從簡報或原報告書補充研究新意；自提應用請標註。';
+      const f8 = inferOpinion(p, g);
+      projects.push({
+        id: pid,
+        topicId: t.id || `topic-${idx+1}`,
+        topicShort: shortName,
+        num: String(pi + 1).padStart(2, '0'),
+        title: f1,
+        pages, pgStr,
+        cohort: (p.cohort || '').trim(),
+        students: (p.students || '').trim(),
+        teachers: (p.teachers || '').trim(),
+        professors: (p.professors || '').trim(),
+        hasAward: Boolean(p.hasAward),
+        awards: fmtAwards(p),
+        methodTags: mtags,
+        fields: [f1, f2, f3, f4, f5, f6, f7, f8],
+        archiveUrl: `${ARCHIVE_BASE}#project/${pid}`,
+        resources: (p.resources || []).filter(r => r && r.url).map(r => ({ label: r.label || '原始資源', url: r.url }))
+      });
+    });
+  });
+  return { topics, projects };
+}
+
+let DATA = { topics: [], projects: [] };
+let state = { topicId: 'ALL', award: 'all', query: '', openIds: new Set(), fontScale: 1 };
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function highlight(text, q) {
+  const safe = esc(text);
+  if (!q) return safe;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  try { return safe.replace(new RegExp(escaped, 'gi'), m => `<mark>${m}</mark>`); }
+  catch { return safe; }
+}
+
+function renderTabs() {
+  const wrap = document.getElementById('tabs');
+  let html = `<button class="tab-btn ${state.topicId==='ALL'?'active':''}" role="tab" onclick="selectTopic('ALL')">全部領域 <span class="tab-cnt">${DATA.projects.length}</span></button>`;
+  for (const t of DATA.topics) {
+    html += `<button class="tab-btn ${state.topicId===t.id?'active':''}" role="tab" onclick="selectTopic('${t.id}')">${String(t.idx).padStart(2,'0')} ${esc(t.short)}${t.low?' ★':''} <span class="tab-cnt">${t.count}</span></button>`;
+  }
+  wrap.innerHTML = html;
+  const notice = document.getElementById('low-notice');
+  const cur = DATA.topics.find(t => t.id === state.topicId);
+  if (cur && cur.low) {
+    notice.style.display = 'block';
+    notice.innerHTML = `<strong>★ 少題領域提醒：</strong>「${esc(cur.short)}」目前僅收錄 <strong>${cur.count} 件</strong>作品。不足 5 件時，可搭配相關領域或以<strong>自己的研究報告／構想</strong>補足，不扣非歷屆作品分數。`;
+  } else {
+    notice.style.display = 'none';
+  }
+}
+
+function getFiltered() {
+  const q = state.query.trim().toLowerCase();
+  const qNum = q.replace(/^p\.?/i, '');
+  return DATA.projects.filter(p => {
+    if (state.topicId !== 'ALL' && p.topicId !== state.topicId) return false;
+    if (state.award === 'yes' && !p.hasAward) return false;
+    if (state.award === 'no' && p.hasAward) return false;
+    if (!q) return true;
+    const hay = [p.id, p.topicShort, p.title, p.pgStr, p.cohort, p.students, p.teachers, p.professors, p.awards, p.methodTags.join(' '), p.fields.join(' ')].join(' ').toLowerCase();
+    if (hay.includes(q)) return true;
+    if (/^\d+$/.test(qNum) && p.pages.includes(Number(qNum))) return true;
+    return false;
+  });
+}
+
+function renderCards() {
+  const list = getFiltered();
+  const q = state.query.trim();
+  const cur = DATA.topics.find(t => t.id === state.topicId);
+  document.getElementById('result-count').textContent = `目前顯示：${cur ? cur.short : '全部領域'} — 共 ${list.length} 件作品` + (q ? `（關鍵字：「${q}」）` : '');
+  const box = document.getElementById('cards');
+  if (!list.length) {
+    box.innerHTML = `<div class="empty-state">找不到符合條件的作品，請嘗試更換關鍵字、切換「全部領域」或放寬獎項篩選。</div>`;
+    return;
+  }
+  box.innerHTML = list.map(p => {
+    const isOpen = state.openIds.has(p.id);
+    const awardBadge = p.hasAward
+      ? `<span class="badge award">🏆 ${highlight(p.awards.slice(0,48) + (p.awards.length>48?'…':''), q)}</span>`
+      : `<span class="badge muted">未記載獎項</span>`;
+    const mtags = p.methodTags.slice(0,4).map(t => `<span class="badge muted">${highlight(t, q)}</span>`).join('');
+    const resBtns = p.resources.slice(0,2).map(r => `<a class="link-btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">📄 ${esc(r.label.slice(0,12))}</a>`).join('');
+    const rows = p.fields.map((val, i) => `<tr><th>${FIELD_LABELS[i]}</th><td>${highlight(val, q)}</td></tr>`).join('');
+    return `
+      <article class="card ${isOpen ? 'open' : ''}" id="card-${p.id}">
+        <div class="card-head" onclick="toggleCard('${p.id}')">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <h3 class="card-title">${highlight(p.title, q)}</h3>
+              <div class="badges">
+                <span class="badge">${esc(p.topicShort)} #${p.num}</span>
+                <span class="badge muted">PDF ${highlight(p.pgStr, q)}</span>
+                ${awardBadge}
+                ${mtags}
+              </div>
+            </div>
+            <div class="card-actions">
+              <a class="link-btn" href="${esc(p.archiveUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🏛 典藏館</a>
+              <a class="link-btn" href="${AUDIO_DECK_URL}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🔊 有聲簡報</a>
+              <a class="link-btn" href="${DRIVE_URL}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">📁 原報告區</a>
+              ${resBtns}
+              <button class="link-btn" type="button" onclick="event.stopPropagation(); toggleCard('${p.id}')">${isOpen ? '▲ 收合' : '▼ 展開八欄'}</button>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span><strong>作者／屆別：</strong>${highlight((p.cohort ? p.cohort + ' ' : '') + (p.students || '未註明'), q)}</span>
+            <span><strong>指導：</strong>${highlight(p.teachers || '未註明', q)}</span>
+            ${p.professors ? `<span><strong>校外教授：</strong>${highlight(p.professors, q)}</span>` : ''}
+          </div>
+        </div>
+        <div class="card-body">
+          <table class="field-table"><tbody>${rows}</tbody></table>
+          <div class="copy-row">
+            <span>代碼：<code>${p.id}</code>｜⚠ 請以自己話語改寫，細部數據與圖表請回查原簡報／報告書。</span>
+            <button class="tool-btn" type="button" onclick="copyCard('${p.id}', this)">📋 複製八欄要點</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function selectTopic(id) { state.topicId = id; renderTabs(); renderCards(); }
+function setAwardFilter(val, btn) {
+  state.award = val;
+  document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+function toggleCard(id) {
+  if (state.openIds.has(id)) state.openIds.delete(id); else state.openIds.add(id);
+  const el = document.getElementById('card-' + id);
+  if (el) {
+    el.classList.toggle('open');
+    const btns = el.querySelectorAll('.card-actions button.link-btn');
+    if (btns.length) btns[btns.length-1].textContent = state.openIds.has(id) ? '▲ 收合' : '▼ 展開八欄';
+  }
+}
+function expandAll(open) {
+  const list = getFiltered();
+  if (open) list.forEach(p => state.openIds.add(p.id)); else list.forEach(p => state.openIds.delete(p.id));
+  renderCards();
+}
+function copyCard(id, btn) {
+  const p = DATA.projects.find(x => x.id === id);
+  if (!p) return;
+  const txt = [`【${p.topicShort}】${p.title}`, `簡報 PDF：${p.pgStr}｜作者／屆別：${p.cohort} ${p.students}｜獎項：${p.awards}`, ...p.fields.map((v, i) => `${FIELD_LABELS[i]}：${v}`)].join('\n');
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent; btn.textContent = '✓ 已複製'; setTimeout(() => btn.textContent = old, 1400);
+  });
+}
+function clearSearch() {
+  document.getElementById('q').value = ''; state.query = '';
+  document.getElementById('clear-q').style.display = 'none'; renderCards();
+}
+function resetAll(e) {
+  if (e) e.preventDefault();
+  state.topicId = 'ALL'; state.award = 'all'; clearSearch();
+  document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.award === 'all'));
+  renderTabs(); renderCards();
+}
+function adjFont(d) {
+  state.fontScale = Math.min(1.4, Math.max(0.85, Math.round((state.fontScale + d) * 10) / 10));
+  document.documentElement.style.setProperty('--font-scale', state.fontScale);
+  document.getElementById('font-readout').textContent = Math.round(state.fontScale * 100) + '%';
+}
+function resetFont() {
+  state.fontScale = 1; document.documentElement.style.setProperty('--font-scale', 1);
+  document.getElementById('font-readout').textContent = '100%';
+}
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'paper' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('theme-btn').textContent = next === 'dark' ? '☀ 典藏紙色' : '☾ 暗室投影';
+}
+function toggleFull() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+document.getElementById('q').addEventListener('input', e => {
+  state.query = e.target.value;
+  document.getElementById('clear-q').style.display = state.query ? 'block' : 'none';
+  renderCards();
+});
+
+if (window.LSSH_BIO_FULL_2026) {
+  DATA = buildData(window.LSSH_BIO_FULL_2026);
+  renderTabs();
+  renderCards();
+} else {
+  document.getElementById('cards').innerHTML = '<div class="empty-state">無法載入典藏館資料（catalog.js），請確認網路連線或點擊上方「典藏館網站」。</div>';
+}
+</script>
+</body>
+</html>
